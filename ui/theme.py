@@ -75,7 +75,7 @@ html, body, .stApp {
 /* ---------- Layout ---------- */
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stMainBlockContainer"], .block-container {
-    padding-top: 1.05rem;
+    padding-top: 0.65rem;
     padding-bottom: 2.6rem;
     padding-left: 2.4rem;
     padding-right: 2.4rem;
@@ -91,7 +91,10 @@ html, body, .stApp {
     border-right: 1px solid var(--if-border-soft);
     box-shadow: 8px 0 32px rgba(15, 23, 42, 0.03);
 }
-[data-testid="stSidebar"] > div:first-child { padding-top: 1.05rem; }
+[data-testid="stSidebarContent"] { padding-top: 0.5rem !important; }
+[data-testid="stSidebarHeader"] { height: 2rem !important; min-height: 0 !important; padding: 0 0.4rem !important; }
+[data-testid="stSidebarUserContent"] { padding-top: 0.3rem !important; }
+[data-testid="stSidebar"] [data-testid="stElementContainer"] { margin: 0 !important; }
 [data-testid="stSidebar"] { min-width: 262px; max-width: 262px; }
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.1rem; }
 [data-testid="stSidebar"] hr { margin: 0.7rem 0 !important; }
@@ -517,6 +520,7 @@ hr { border-color: var(--if-border-soft) !important; margin: 1.7rem 0 !important
     padding: 19px 21px;
     height: 100%;
     min-height: 118px;
+    box-sizing: border-box;
     box-shadow: var(--if-shadow-sm);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
 }
@@ -534,6 +538,7 @@ hr { border-color: var(--if-border-soft) !important; margin: 1.7rem 0 !important
 .if-feature-title { font-weight: 800; margin-top: 14px; color: var(--if-text); letter-spacing: -0.01em; }
 .if-feature-desc { font-size: 0.87rem; color: var(--if-text-faint); margin-top: 7px; line-height: 1.55; }
 
+.if-kpi-card { height: 154px; }
 .if-kpi-label {
     font-size: 0.73rem;
     font-weight: 800;
