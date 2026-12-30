@@ -80,6 +80,12 @@ def compute_kpis(df: pd.DataFrame, schema: dict[str, dict[str, Any]]) -> list[di
         n_orders = df[order_col].nunique()
         aov = df[revenue_col].sum() / n_orders if n_orders else 0
         kpis.append({"name": "Average Order Value", "value": round(float(aov), 2), "format": "currency", "previous": None, "change_pct": None})
+    if quantity_col:
+        add_kpi("Units Sold", float(df[quantity_col].sum()), "count", quantity_col, "sum")
+    if revenue_col and customer_col:
+        n_cust = df[customer_col].nunique()
+        rpc = df[revenue_col].sum() / n_cust if n_cust else 0
+        kpis.append({"name": "Revenue / Customer", "value": round(float(rpc), 2), "format": "currency", "previous": None, "change_pct": None})
     if employee_col:
         add_kpi("Employees", float(df[employee_col].nunique()), "count")
     if salary_col:

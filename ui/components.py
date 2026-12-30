@@ -12,7 +12,7 @@ from ui.icons import span, md, category_span
 KPI_ICON_KEY = {
     "Revenue": "revenue", "Profit": "profit", "Profit Margin": "margin", "Orders": "orders",
     "Records": "records", "Customers": "customers_kpi", "Average Order Value": "aov",
-    "Employees": "employees", "Average Salary": "salary", "Data Quality": "quality",
+    "Units Sold": "orders", "Revenue / Customer": "customers_kpi", "Employees": "employees", "Average Salary": "salary", "Data Quality": "quality",
 }
 
 
