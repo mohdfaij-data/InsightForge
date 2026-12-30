@@ -184,6 +184,6 @@ else:
 st.write("")
 st.divider()
 st.markdown(
-    f'<div class="if-footer">{APP_NAME} · {APP_TAGLINE} · Built by Mohd Faij</div>',
+    f'<div class="if-footer">{APP_NAME} · {APP_TAGLINE} · Built by Mohd Faij &nbsp;·&nbsp; <a href="https://linkedin.com/in/mohdfaij-data" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/mohdfaij-data" target="_blank" rel="noopener">GitHub</a> · <a href="https://vinfayz.xyz" target="_blank" rel="noopener">vinfayz.xyz</a></div>',
     unsafe_allow_html=True,
 )
