@@ -71,7 +71,7 @@ class DatasetManager:
             from ui.components import empty_state
             empty_state(
                 title="No dataset loaded",
-                message="Upload your data to start analyzing.",
+                message="Upload a spreadsheet or connect a database — or explore instantly with sample data. Every workspace unlocks the moment data is loaded.",
                 button_label="Go to Upload Center",
                 target_page="pages/upload.py",
             )

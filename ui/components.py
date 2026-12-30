@@ -76,20 +76,29 @@ def quality_dot(score: float) -> str:
 
 
 def empty_state(title: str, message: str, button_label: str = "Upload Dataset", target_page: str = "pages/upload.py", icon_key: str = "database") -> None:
+    """Compact centred card with its actions sitting inside the card —
+    no giant empty box, no button hanging off the edge."""
     st.markdown(
         f"""
         <div class="if-empty-state">
-            {span(icon_key, 34, "var(--if-text-faint)")}
+            <div class="if-empty-icon-tile">{span(icon_key, 30, "var(--if-accent)")}</div>
             <h3>{title}</h3>
             <p>{message}</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    col1, col2, col3 = st.columns([1, 1, 1])
-    with col2:
-        if st.button(button_label, use_container_width=True, type="primary", icon=md("upload")):
+    actions = st.container(key="if_empty_actions")
+    col1, col2 = actions.columns(2)
+    with col1:
+        if st.button(button_label, use_container_width=True, type="primary", icon=md("upload"), key="empty_upload"):
             st.switch_page(target_page)
+    with col2:
+        if st.button("Try Sample Data", use_container_width=True, icon=md("flask"), key="empty_sample"):
+            from core.dataset_manager import DatasetManager
+            from sample_data.generator import generate_ecommerce
+            DatasetManager.load_dataframe(generate_ecommerce(), "E-commerce Sales (Sample)")
+            st.switch_page("pages/dashboard.py")
 
 
 def error_box(title: str, reason: str, suggestions: list[str] | None = None) -> None:

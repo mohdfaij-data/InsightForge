@@ -75,10 +75,14 @@ html, body, .stApp {
 /* ---------- Layout ---------- */
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stMainBlockContainer"], .block-container {
-    padding-top: 2.2rem;
-    padding-bottom: 3.5rem;
-    max-width: 1440px;
+    padding-top: 1.05rem;
+    padding-bottom: 2.6rem;
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+    max-width: 1300px;
 }
+[data-testid="stMain"] [data-testid="stVerticalBlock"] { gap: 0.8rem; }
+[data-testid="stMain"] [data-testid="stHorizontalBlock"] { gap: 1rem; }
 
 /* ---------- Sidebar ---------- */
 [data-testid="stSidebar"] {
@@ -87,9 +91,10 @@ html, body, .stApp {
     border-right: 1px solid var(--if-border-soft);
     box-shadow: 8px 0 32px rgba(15, 23, 42, 0.03);
 }
-[data-testid="stSidebar"] > div:first-child { padding-top: 1.4rem; }
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.45rem; }
-[data-testid="stSidebar"] hr { margin: 0.9rem 0 !important; }
+[data-testid="stSidebar"] > div:first-child { padding-top: 1.05rem; }
+[data-testid="stSidebar"] { min-width: 262px; max-width: 262px; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.1rem; }
+[data-testid="stSidebar"] hr { margin: 0.7rem 0 !important; }
 /* Hide Streamlit's auto-generated page list — replaced by our own grouped nav */
 [data-testid="stSidebarNav"] { display: none; }
 
@@ -111,8 +116,8 @@ html, body, .stApp {
 /* ---------- Custom sidebar nav (st.page_link) ---------- */
 [data-testid="stSidebar"] [data-testid="stPageLink"] {
     border-radius: 10px;
-    padding: 5px 10px;
-    margin: 2px 0;
+    padding: 7px 10px;
+    margin: 0;
     border: 1px solid transparent;
     transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
@@ -142,7 +147,7 @@ html, body, .stApp {
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--if-text-faint);
-    margin: 16px 0 3px 10px;
+    margin: 15px 0 4px 10px;
 }
 .if-nav-section:first-of-type { margin-top: 4px; }
 
@@ -222,6 +227,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
     gap: 6px;
 }
 .stButton button p, .stDownloadButton button p { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.stButton button, .stDownloadButton button { white-space: normal; height: auto; min-height: 2.75rem; padding: 0.55rem 1.1rem; line-height: 1.25; }
 .stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {
     background: linear-gradient(120deg, #4F46E5 0%, #6D28D9 100%);
     border: 1px solid rgba(79, 70, 229, 0.55);
@@ -508,8 +514,9 @@ hr { border-color: var(--if-border-soft) !important; margin: 1.7rem 0 !important
     background: #FFFFFF;
     border: 1px solid var(--if-border-soft);
     border-radius: 18px;
-    padding: 20px 22px;
+    padding: 19px 21px;
     height: 100%;
+    min-height: 118px;
     box-shadow: var(--if-shadow-sm);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
 }
@@ -560,16 +567,33 @@ hr { border-color: var(--if-border-soft) !important; margin: 1.7rem 0 !important
 
 .if-empty-state {
     text-align: center;
-    padding: 64px 30px;
-    border: 1.5px dashed rgba(79, 70, 229, 0.30);
-    border-radius: 22px;
-    background: linear-gradient(160deg, #FFFFFF, #F8F9FF);
-    margin-top: 18px;
-    box-shadow: var(--if-shadow-sm);
+    padding: 42px 44px 96px;
+    border: 1.5px dashed rgba(79, 70, 229, 0.32);
+    border-radius: 24px;
+    background: linear-gradient(165deg, #FFFFFF 0%, #F7F8FF 100%);
+    margin: 26px auto 0;
+    max-width: 700px;
+    box-shadow: var(--if-shadow-md);
 }
-.if-empty-state .if-icon { font-size: 36px; color: var(--if-accent); margin-bottom: 12px; }
-.if-empty-state h3 { color: var(--if-text); margin-bottom: 7px; }
-.if-empty-state p { color: var(--if-text-faint); max-width: 460px; margin: 0 auto; line-height: 1.55; }
+.if-empty-icon-tile {
+    width: 66px; height: 66px;
+    margin: 0 auto 18px;
+    border-radius: 19px;
+    background: linear-gradient(140deg, rgba(79,70,229,0.13), rgba(124,58,237,0.09));
+    border: 1px solid rgba(79, 70, 229, 0.16);
+    box-shadow: var(--if-shadow-sm);
+    display: flex; align-items: center; justify-content: center;
+}
+.if-empty-state h3 { color: var(--if-text); font-size: 1.38rem !important; margin: 0 0 8px; letter-spacing: -0.015em; }
+.if-empty-state p { color: var(--if-text-muted); max-width: 470px; margin: 0 auto; line-height: 1.6; font-size: 0.97rem; }
+.st-key-if_empty_actions {
+    max-width: 700px;
+    margin: -80px auto 0;
+    padding: 0 44px;
+    position: relative;
+    z-index: 2;
+}
+.st-key-if_empty_actions [data-testid="stHorizontalBlock"] { gap: 0.7rem; }
 
 .if-section-eyebrow {
     font-size: 0.72rem;

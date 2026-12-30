@@ -59,7 +59,7 @@ if not DatasetManager.has_dataset():
         if st.button("Upload a Dataset", use_container_width=True, type="primary", icon=md("upload")):
             st.switch_page("pages/upload.py")
     with col2:
-        if st.button("Try Sample Data — Instant Dashboard", use_container_width=True, icon=md("flask")):
+        if st.button("Try Sample Data (Instant)", use_container_width=True, icon=md("flask")):
             _load_sample()
     with col3:
         if st.button("Connect a Database", use_container_width=True, icon=md("database")):

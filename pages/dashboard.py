@@ -91,28 +91,24 @@ if len(df) == 0:
     st.warning("Current filters return no rows. Adjust or clear filters above.")
     st.stop()
 
-st.write("")
-
 # ============================================================ SECTION 3: KPI GRID
 kpis = compute_kpis(df, schema)
 primary_date = date_cols[0] if date_cols else None
 
 if kpis:
-    cols = st.columns(min(len(kpis), 4))
+    cols = st.columns(4)
     for i, kpi in enumerate(kpis[:4]):
         with cols[i % len(cols)]:
             metric_col_for_spark = kpi["name"] if kpi["name"] in df.columns else None
             spark_vals = kpi_sparkline_series(df, primary_date, metric_col_for_spark) if metric_col_for_spark else None
             kpi_card(kpi["name"], kpi["value"], kpi["format"], kpi.get("previous"), kpi.get("change_pct"), sparkline_values=spark_vals)
     if len(kpis) > 4:
-        cols2 = st.columns(min(len(kpis) - 4, 4))
+        cols2 = st.columns(4)
         for i, kpi in enumerate(kpis[4:8]):
             with cols2[i % len(cols2)]:
                 kpi_card(kpi["name"], kpi["value"], kpi["format"], kpi.get("previous"), kpi.get("change_pct"))
 else:
     chart_fallback("No standard business KPIs detected", "Revenue, profit, order, or customer columns were not found in this dataset. KPIs will appear automatically once compatible columns are present.")
-
-st.write("")
 
 # ============================================================ CHART INTELLIGENCE
 recs = build_dashboard_recommendations(df, schema)
