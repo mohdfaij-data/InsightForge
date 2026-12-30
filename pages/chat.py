@@ -35,7 +35,7 @@ with st.expander("Example questions", icon=md("sparkle")):
     st.write("- Which customers are most valuable?")
     st.write("- What is the total revenue?")
 
-for turn in st.session_state["chat_history"]:
+for _i, turn in enumerate(st.session_state["chat_history"]):
     with st.chat_message(turn["role"]):
         st.markdown(turn["content"])
         if turn.get("evidence"):
@@ -43,7 +43,7 @@ for turn in st.session_state["chat_history"]:
                 for e in turn["evidence"]:
                     st.write(f"• {e}")
         if turn.get("chart"):
-            st.plotly_chart(turn["chart"], use_container_width=True)
+            st.plotly_chart(turn["chart"], use_container_width=True, key=f"chat_chart_{_i}")
 
 question = st.chat_input("Ask a question about your data...")
 if question:

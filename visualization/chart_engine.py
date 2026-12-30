@@ -1,5 +1,5 @@
 """Builds Plotly figures for every supported chart type, applying the
-InsightForge dark theme consistently.
+InsightForge premium white theme consistently.
 """
 from __future__ import annotations
 
@@ -17,11 +17,34 @@ def _apply_theme(fig: go.Figure, title: str | None = None) -> go.Figure:
         template=PLOTLY_TEMPLATE,
         title=title or "",
         margin=dict(l=40, r=20, t=50, b=40),
-        legend=dict(bgcolor="rgba(0,0,0,0)"),
-        font=dict(family="Inter, sans-serif", size=13),
+        legend=dict(bgcolor="rgba(255,255,255,0.85)"),
+        font=dict(family="Inter, -apple-system, sans-serif", size=12.5),
+        hovermode="closest",
     )
     return fig
 
+
+
+def _aggregate_time_series(plot_df: pd.DataFrame, x: str, y: str, color: str | None, agg: str) -> pd.DataFrame:
+    """Bucket a raw date series into clean periods so trend charts read as a
+    smooth story instead of thousands of daily spikes. Monthly for long
+    ranges, weekly for medium, daily only when the range is short."""
+    dates = pd.to_datetime(plot_df[x], errors="coerce")
+    if dates.notna().mean() < 0.8:
+        return plot_df.sort_values(x)
+    tmp = plot_df.assign(**{x: dates}).dropna(subset=[x])
+    span_days = max((tmp[x].max() - tmp[x].min()).days, 1)
+    if span_days > 370:
+        freq = "ME"
+    elif span_days > 120:
+        freq = "W-MON"
+    elif len(tmp) > 400:
+        freq = "D"
+    else:
+        return tmp.sort_values(x)
+    tmp = tmp.assign(**{x: tmp[x].dt.to_period("M" if freq == "ME" else "W" if freq.startswith("W") else "D").dt.to_timestamp()})
+    group_cols = [x] + ([color] if color and color != x else [])
+    return tmp.groupby(group_cols, dropna=False, as_index=False)[y].agg(agg).sort_values(x)
 
 def build_chart(
     df: pd.DataFrame,
@@ -48,17 +71,22 @@ def build_chart(
     if chart_type in ("Bar", "Column"):
         fig = px.bar(plot_df, x=x, y=y, color=color, **common)
     elif chart_type == "Line":
-        plot_df = plot_df.sort_values(x)
+        plot_df = _aggregate_time_series(plot_df, x, y, color, agg) if x and y else plot_df
         fig = px.line(plot_df, x=x, y=y, color=color, markers=True, **common)
     elif chart_type == "Area":
-        plot_df = plot_df.sort_values(x)
+        plot_df = _aggregate_time_series(plot_df, x, y, color, agg) if x and y else plot_df
         fig = px.area(plot_df, x=x, y=y, color=color, **common)
+        fig.update_traces(fillcolor="rgba(79,70,229,0.12)")
     elif chart_type == "Pie":
         fig = px.pie(plot_df, names=x, values=y, **common)
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        fig.update_layout(showlegend=False)
     elif chart_type == "Donut":
-        fig = px.pie(plot_df, names=x, values=y, hole=0.5, **common)
+        fig = px.pie(plot_df, names=x, values=y, hole=0.58, **common)
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        fig.update_layout(showlegend=False)
     elif chart_type == "Scatter":
-        fig = px.scatter(plot_df, x=x, y=y, color=color, size=size, **common)
+        fig = px.scatter(plot_df, x=x, y=y, color=color, size=size, opacity=0.72, **common)
     elif chart_type == "Bubble":
         fig = px.scatter(plot_df, x=x, y=y, size=size or y, color=color, **common)
     elif chart_type == "Histogram":
@@ -69,20 +97,20 @@ def build_chart(
         fig = px.violin(plot_df, x=x, y=y, color=color, box=True, **common)
     elif chart_type == "Heatmap":
         pivot = plot_df.pivot_table(index=x, columns=color or y, aggfunc="size", fill_value=0)
-        fig = px.imshow(pivot, color_continuous_scale="Blues")
+        fig = px.imshow(pivot, color_continuous_scale=[[0, "#EEF2FF"], [0.5, "#818CF8"], [1, "#4338CA"]])
     elif chart_type == "Treemap":
         fig = px.treemap(plot_df, path=[x], values=y, **common)
     elif chart_type == "Funnel":
         plot_df = plot_df.sort_values(y, ascending=False)
         fig = px.funnel(plot_df, x=y, y=x)
     elif chart_type == "Waterfall":
-        fig = go.Figure(go.Waterfall(x=plot_df[x], y=plot_df[y]))
+        fig = go.Figure(go.Waterfall(x=plot_df[x], y=plot_df[y], increasing=dict(marker=dict(color="#059669")), decreasing=dict(marker=dict(color="#DC2626")), totals=dict(marker=dict(color=ACCENT_COLOR)), connector=dict(line=dict(color="#CBD5E6"))))
     elif chart_type == "Pareto":
         plot_df = plot_df.sort_values(y, ascending=False)
         plot_df["cum_pct"] = plot_df[y].cumsum() / plot_df[y].sum() * 100
         fig = go.Figure()
         fig.add_bar(x=plot_df[x], y=plot_df[y], name=y, marker_color=ACCENT_COLOR)
-        fig.add_trace(go.Scatter(x=plot_df[x], y=plot_df["cum_pct"], name="Cumulative %", yaxis="y2", line=dict(color="#F0A020")))
+        fig.add_trace(go.Scatter(x=plot_df[x], y=plot_df["cum_pct"], name="Cumulative %", yaxis="y2", line=dict(color="#D97706", width=2.6, shape="spline", smoothing=0.5)))
         fig.update_layout(yaxis2=dict(overlaying="y", side="right", range=[0, 100], title="Cumulative %"))
     elif chart_type == "Correlation Matrix":
         corr = plot_df.select_dtypes("number").corr()

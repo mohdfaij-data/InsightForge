@@ -32,7 +32,7 @@ with col3:
 view = df[columns_to_show] if columns_to_show else df
 
 if search:
-    mask = view.astype(str).apply(lambda row: row.str.contains(search, case=False, na=False)).any(axis=1)
+    mask = view.astype(str).apply(lambda row: row.str.contains(search, case=False, na=False, regex=False)).any(axis=1)
     view = view[mask]
 
 sort_col = st.selectbox("Sort by", ["(none)"] + list(view.columns))

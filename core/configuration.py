@@ -14,16 +14,16 @@ SAMPLE_ROWS_FOR_AI = 200
 HIGH_CARDINALITY_RATIO = 0.5
 OUTLIER_IQR_MULTIPLIER = 1.5
 
-# Colors (dark theme) — matches ui/theme.py CSS variables
-COLOR_BG = "#080D18"
-COLOR_CARD = "#131D2E"
-COLOR_BORDER = "#243149"
-COLOR_ACCENT = "#5B7CFA"
-COLOR_SUCCESS = "#22C55E"
-COLOR_WARNING = "#F59E0B"
-COLOR_DANGER = "#EF4444"
-COLOR_TEXT = "#F3F6FC"
-COLOR_MUTED = "#94A3B8"
+# Colors (premium white theme) — matches ui/theme.py CSS variables
+COLOR_BG = "#F5F7FC"
+COLOR_CARD = "#FFFFFF"
+COLOR_BORDER = "#E3E9F4"
+COLOR_ACCENT = "#4F46E5"
+COLOR_SUCCESS = "#059669"
+COLOR_WARNING = "#D97706"
+COLOR_DANGER = "#DC2626"
+COLOR_TEXT = "#0B1220"
+COLOR_MUTED = "#64748B"
 
 # Environment / secrets (never hardcode keys)
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")

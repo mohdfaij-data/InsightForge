@@ -126,7 +126,7 @@ def render_chart(rec, height: int | None = None) -> bool:
         if not validation.is_valid:
             return False
     try:
-        fig = build_chart(df, rec.chart_type, x=rec.x, y=rec.y, color=rec.color, top_n=rec.top_n, title=rec.title)
+        fig = build_chart(df, rec.chart_type, x=rec.x, y=rec.y, color=rec.color, top_n=rec.top_n)
         if height:
             fig.update_layout(height=height)
         st.markdown(f"**{rec.title}**")

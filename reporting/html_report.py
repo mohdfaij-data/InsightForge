@@ -7,6 +7,7 @@ needing InsightForge running.
 from __future__ import annotations
 
 from datetime import datetime
+from html import escape as _esc
 from typing import Any
 
 import pandas as pd
@@ -24,9 +25,9 @@ from forecasting.forecasting_engine import run_forecast
 from core.schema_detector import get_columns_by_semantic
 
 _CATEGORY_COLOR = {
-    "Opportunity": "#22C55E", "Growth": "#22C55E",
-    "Risk": "#EF4444", "Decline": "#EF4444",
-    "Anomaly": "#F59E0B", "Observation": "#5B7CFA",
+    "Opportunity": "#059669", "Growth": "#059669",
+    "Risk": "#DC2626", "Decline": "#DC2626",
+    "Anomaly": "#D97706", "Observation": "#4F46E5",
 }
 
 
@@ -40,7 +41,7 @@ def _kpi_card_html(kpi: dict[str, Any]) -> str:
     delta_html = ""
     if kpi.get("change_pct") is not None:
         change = kpi["change_pct"]
-        color = "#22C55E" if change > 0 else "#EF4444" if change < 0 else "#64748B"
+        color = "#059669" if change > 0 else "#DC2626" if change < 0 else "#64748B"
         arrow = "&#9650;" if change > 0 else "&#9660;" if change < 0 else "&#8212;"
         delta_html = f'<div style="color:{color}; font-weight:600; font-size:13px; margin-top:6px;">{arrow} {abs(change):.1f}% vs previous period</div>'
     return f"""
@@ -53,8 +54,8 @@ def _kpi_card_html(kpi: dict[str, Any]) -> str:
 
 
 def _insight_card_html(ins) -> str:
-    color = _CATEGORY_COLOR.get(ins.category, "#5B7CFA")
-    evidence_html = "".join(f"<li>{e}</li>" for e in ins.evidence)
+    color = _CATEGORY_COLOR.get(ins.category, "#4F46E5")
+    evidence_html = "".join(f"<li>{_esc(str(e))}</li>" for e in ins.evidence)
     return f"""
     <div class="insight-card" style="border-left: 3px solid {color};">
         <div class="insight-cat" style="color:{color};">{ins.category.upper()}</div>
@@ -67,7 +68,7 @@ def _insight_card_html(ins) -> str:
 
 
 def _recommendation_html(rec) -> str:
-    why_html = "".join(f"<li>{w}</li>" for w in rec.why)
+    why_html = "".join(f"<li>{_esc(str(w))}</li>" for w in rec.why)
     return f"""
     <div class="rec-card">
         <div class="rec-cat">{rec.category.upper()}</div>
@@ -136,8 +137,8 @@ def build_executive_report_html(
             if fr.available:
                 import plotly.graph_objects as go
                 fig = go.Figure()
-                fig.add_trace(go.Scatter(x=fr.historical.index, y=fr.historical.values, name="Historical", line=dict(color="#5B7CFA")))
-                fig.add_trace(go.Scatter(x=fr.forecast.index, y=fr.forecast.values, name="Forecast", line=dict(color="#F59E0B", dash="dash")))
+                fig.add_trace(go.Scatter(x=fr.historical.index, y=fr.historical.values, name="Historical", line=dict(color="#4F46E5", width=2.6, shape="spline", smoothing=0.55)))
+                fig.add_trace(go.Scatter(x=fr.forecast.index, y=fr.forecast.values, name="Forecast", line=dict(color="#D97706", width=2.6, dash="dash", shape="spline", smoothing=0.55)))
                 fig.update_layout(title=f"{metric} — 3 Month Forecast ({fr.model_used})")
                 mae_txt = f"{fr.mae:,.1f}" if fr.mae is not None else "N/A"
                 forecast_section = f"""
@@ -176,18 +177,18 @@ def build_executive_report_html(
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>InsightForge Executive Report — {dataset_name}</title>
+<title>InsightForge Executive Report — {_esc(str(dataset_name))}</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root {{
-    --bg: #080D18; --card: #131D2E; --border: #243149; --accent: #5B7CFA;
-    --text: #F3F6FC; --text-muted: #94A3B8; --text-faint: #64748B;
-    --success: #22C55E; --warning: #F59E0B; --danger: #EF4444;
+    --bg: #F5F7FC; --card: #FFFFFF; --border: #E7EDF6; --accent: #4F46E5;
+    --text: #0B1220; --text-muted: #475569; --text-faint: #8494AB;
+    --success: #059669; --warning: #D97706; --danger: #DC2626;
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    background: radial-gradient(circle at 15% 0%, #0D1524 0%, #080D18 45%) fixed;
+    background: radial-gradient(1000px 500px at 85% -10%, rgba(124,58,237,0.08), transparent 60%), var(--bg);
     color: var(--text); font-family: 'Inter', -apple-system, sans-serif;
     margin: 0; padding: 0 0 60px 0;
   }}
@@ -195,7 +196,7 @@ def build_executive_report_html(
   .report-header {{ border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }}
   .eyebrow {{ font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }}
   h1 {{ font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px 0;
-        background: linear-gradient(135deg, #FFFFFF 0%, #A8B4CC 60%, #7C8CB5 100%);
+        background: linear-gradient(100deg, #0B1220 20%, #4F46E5 75%, #7C3AED 100%);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent; }}
   .meta {{ color: var(--text-faint); font-size: 14px; }}
   .badge {{ display:inline-block; margin-top: 10px; padding: 5px 13px; border-radius: 999px; font-size: 12.5px;
@@ -203,23 +204,23 @@ def build_executive_report_html(
   h2 {{ font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 16px 0; color: var(--text); }}
   .muted {{ color: var(--text-faint); font-size: 14px; }}
   .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }}
-  .kpi-card {{ background: linear-gradient(155deg, var(--card) 0%, #101827 100%); border: 1px solid var(--border);
-               border-radius: 14px; padding: 18px 20px; }}
+  .kpi-card {{ background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+               border-radius: 16px; padding: 18px 20px; }}
   .kpi-label {{ font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }}
   .kpi-value {{ font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; }}
   .chart-row {{ display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 8px; }}
   .chart-row-even {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 8px; }}
-  .chart-box {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }}
+  .chart-box {{ background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }}
   .chart-subtitle {{ color: var(--text-faint); font-size: 13px; margin-bottom: 8px; }}
   .chart-note {{ color: var(--text-faint); font-size: 13px; margin-top: 10px; }}
-  .insight-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }}
+  .insight-card {{ background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); padding: 16px 18px; margin-bottom: 12px; }}
   .insight-cat {{ font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }}
   .insight-title {{ font-weight: 700; font-size: 15px; margin-top: 6px; }}
   .insight-narrative {{ font-size: 13.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.55; }}
   .insight-confidence {{ font-size: 11.5px; font-weight: 600; margin-top: 8px; }}
   details {{ margin-top: 8px; font-size: 13px; color: var(--text-muted); }}
   summary {{ cursor: pointer; font-weight: 600; color: var(--text-faint); }}
-  .rec-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }}
+  .rec-card {{ background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); padding: 16px 18px; margin-bottom: 12px; }}
   .rec-cat {{ font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }}
   .rec-title {{ font-weight: 700; font-size: 15px; margin-top: 6px; }}
   .rec-why {{ font-size: 13.5px; color: var(--text-muted); margin: 8px 0; padding-left: 18px; }}
@@ -228,9 +229,9 @@ def build_executive_report_html(
   .anomaly-table th, .anomaly-table td {{ text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }}
   .anomaly-table th {{ color: var(--text-faint); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; }}
   .sev {{ padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }}
-  .sev-high {{ background: rgba(239,68,68,0.15); color: var(--danger); }}
-  .sev-medium {{ background: rgba(245,158,11,0.15); color: var(--warning); }}
-  .sev-low {{ background: rgba(34,197,94,0.15); color: var(--success); }}
+  .sev-high {{ background: rgba(220,38,38,0.10); color: var(--danger); }}
+  .sev-medium {{ background: rgba(217,119,6,0.12); color: var(--warning); }}
+  .sev-low {{ background: rgba(5,150,105,0.12); color: var(--success); }}
   .footer {{ margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-faint); font-size: 12.5px; text-align: center; }}
   @media (max-width: 800px) {{ .chart-row, .chart-row-even {{ grid-template-columns: 1fr; }} }}
 </style>
@@ -239,7 +240,7 @@ def build_executive_report_html(
 <div class="container">
   <div class="report-header">
     <div class="eyebrow">InsightForge &middot; Executive Report</div>
-    <h1>{dataset_name}</h1>
+    <h1>{_esc(str(dataset_name))}</h1>
     <div class="meta">{len(df):,} rows &middot; {len(df.columns)} columns &middot; Data Quality {quality['overall_score']:.0f}/100 &middot; Generated {generated_at}</div>
     {domain_line}
   </div>
@@ -274,7 +275,7 @@ def build_executive_report_html(
   <h2>AI Recommendations</h2>
   {recs_html}
 
-  <div class="footer">Generated by InsightForge &middot; Forge Data. Discover Insights.</div>
+  <div class="footer">Generated by InsightForge &middot; Forge Data. Discover Insights. &middot; Built by Mohd Faij</div>
 </div>
 </body>
 </html>"""

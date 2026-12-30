@@ -18,6 +18,7 @@ from analytics.kpis import compute_kpis, format_kpi_value
 from ai.insight_engine import generate_insights
 from ai.recommendations import generate_recommendations
 from reporting.html_report import build_executive_report_html
+from reporting.pdf_report import build_executive_report_pdf
 
 st.set_page_config(page_title="Reports & Export — InsightForge", page_icon="◆", layout="wide")
 render_sidebar_status()
@@ -42,8 +43,8 @@ tab_exec, tab_data, tab_md = st.tabs([
 with tab_exec:
     st.markdown("#### Executive Report")
     st.caption(
-        "A complete, self-contained report — every KPI, chart, AI insight, and recommendation "
-        "the Dashboard shows, packaged as one HTML file you can open in any browser or share directly."
+        "A complete report — every KPI, chart, AI insight, and recommendation the Dashboard shows. "
+        "Download the PDF to share or print, or the interactive HTML to explore charts in any browser."
     )
 
     c1, c2 = st.columns(2)
@@ -58,18 +59,40 @@ with tab_exec:
                 state.dataset_name, df, schema, state.detected_domain,
                 include_forecast=include_forecast, include_anomalies=include_anomalies,
             )
+            try:
+                pdf_bytes = build_executive_report_pdf(
+                    state.dataset_name, df, schema, state.detected_domain,
+                )
+            except Exception:
+                pdf_bytes = None
         st.session_state["_if_exec_report_html"] = html
+        st.session_state["_if_exec_report_pdf"] = pdf_bytes
         st.success("Report generated.", icon=md("check"))
 
     html = st.session_state.get("_if_exec_report_html")
+    pdf_bytes = st.session_state.get("_if_exec_report_pdf")
     if html:
-        st.download_button(
-            "Download Executive Report (HTML)",
-            data=html.encode("utf-8"),
-            file_name=f"{state.dataset_name}_executive_report.html",
-            mime="text/html",
-            icon=md("download"),
-        )
+        d1, d2 = st.columns(2)
+        with d1:
+            if pdf_bytes:
+                st.download_button(
+                    "Download Executive Report (PDF)",
+                    data=pdf_bytes,
+                    file_name=f"{state.dataset_name}_executive_report.pdf",
+                    mime="application/pdf",
+                    type="primary",
+                    use_container_width=True,
+                    icon=md("download"),
+                )
+        with d2:
+            st.download_button(
+                "Download Interactive Report (HTML)",
+                data=html.encode("utf-8"),
+                file_name=f"{state.dataset_name}_executive_report.html",
+                mime="text/html",
+                use_container_width=True,
+                icon=md("download"),
+            )
         st.caption("Preview below — the downloaded file is fully interactive (hover, zoom, pan) when opened in a browser.")
         with st.container(border=True):
             components.html(html, height=700, scrolling=True)

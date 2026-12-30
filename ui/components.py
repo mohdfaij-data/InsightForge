@@ -35,20 +35,35 @@ def kpi_card(name: str, value: float, fmt: str, previous: float | None = None, c
         else:
             delta_html = f'<div class="if-kpi-delta-neutral">{span("flat", 14)} flat vs previous period</div>'
 
+    spark_html = ""
+    if sparkline_values is not None and len(sparkline_values) >= 2:
+        vals = [float(v) for v in sparkline_values]
+        lo, hi = min(vals), max(vals)
+        span_v = (hi - lo) or 1.0
+        pts = " ".join(
+            f"{i * 100 / (len(vals) - 1):.1f},{30 - (v - lo) / span_v * 26:.1f}"
+            for i, v in enumerate(vals)
+        )
+        spark_html = (
+            '<svg viewBox="0 0 100 32" preserveAspectRatio="none" '
+            'style="width:100%; height:34px; margin-top:10px; display:block;">'
+            f'<polygon points="0,32 {pts} 100,32" fill="rgba(79,70,229,0.10)"/>'
+            f'<polyline points="{pts}" fill="none" stroke="#4F46E5" stroke-width="2.2" '
+            'stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+            "</svg>"
+        )
+
     st.markdown(
         f"""
         <div class="if-kpi-card">
             <div class="if-kpi-label">{icon_html} {name}</div>
             <div class="if-kpi-value">{formatted}</div>
             {delta_html}
+            {spark_html}
         </div>
         """,
         unsafe_allow_html=True,
     )
-    if sparkline_values is not None and len(sparkline_values) >= 2:
-        from visualization.themes import sparkline_figure
-        fig = sparkline_figure(sparkline_values)
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False}, key=f"spark_{name}_{id(sparkline_values)}")
 
 
 def quality_dot(score: float) -> str:
@@ -99,7 +114,7 @@ def page_header(title: str, icon_key: str, subtitle: str | None = None, eyebrow:
         st.markdown(f'<div class="if-section-eyebrow">{eyebrow}</div>', unsafe_allow_html=True)
     st.markdown(
         f'<div style="display:flex; align-items:center; gap:12px; margin-top:2px;">'
-        f'<div style="width:38px; height:38px; border-radius:10px; background:var(--if-accent-soft); '
+        f'<div style="width:42px; height:42px; border-radius:12px; background:linear-gradient(140deg, rgba(79,70,229,0.12), rgba(124,58,237,0.08)); border:1px solid rgba(79,70,229,0.14); box-shadow:var(--if-shadow-sm); '
         f'display:flex; align-items:center; justify-content:center; flex-shrink:0;">{span(icon_key, 20, "var(--if-accent)")}</div>'
         f'<span style="font-size:1.7rem; font-weight:800; letter-spacing:-0.02em; color:var(--if-text);">{title}</span>'
         f'</div>',
@@ -149,7 +164,7 @@ def insight_mini_card(icon: str, category: str, title: str, narrative: str, evid
         f"""
         <div style="background: var(--if-card); border: 1px solid var(--if-border);
                     border-left: 3px solid {border_color}; border-radius: 12px; padding: 16px 18px;
-                    box-shadow: 0 1px 3px rgba(0,0,0,0.3);">
+                    box-shadow: var(--if-shadow-sm);">
             <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:{border_color}; display:flex; align-items:center; gap:6px;">
                 {category_span(category, 15, border_color)} {category}
             </div>

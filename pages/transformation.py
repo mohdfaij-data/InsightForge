@@ -89,13 +89,18 @@ with tabs[3]:
     if group_cols and agg_col and st.button("Run group & aggregate"):
         try:
             result = transformer.group_and_aggregate(df, group_cols, {agg_col: agg_fn})
-            st.dataframe(result, use_container_width=True)
-            if st.button("Use this as the active dataset"):
-                DatasetManager.update_current_df(result)
-                state.log_transformation("Group & Aggregate", f"Grouped by {group_cols}, {agg_fn}({agg_col})")
-                st.rerun()
+            st.session_state["_if_group_result"] = (result, list(group_cols), agg_fn, agg_col)
         except Exception as e:
             st.error(str(e))
+    group_result = st.session_state.get("_if_group_result")
+    if group_result is not None:
+        result, g_cols, g_fn, g_col = group_result
+        st.dataframe(result, use_container_width=True)
+        if st.button("Use this as the active dataset", type="primary"):
+            DatasetManager.update_current_df(result)
+            state.log_transformation("Group & Aggregate", f"Grouped by {g_cols}, {g_fn}({g_col})")
+            st.session_state.pop("_if_group_result", None)
+            st.rerun()
 
 # --------------------------------------------------------------- Sort & Filter
 with tabs[4]:

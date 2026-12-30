@@ -23,7 +23,7 @@ page_header("Data Cleaning", "cleaning")
 st.write("")
 
 if state.undo_stack:
-    if st.button("↩️ Undo Last Action"):
+    if st.button("Undo Last Action", icon=md("refresh")):
         desc = state.undo()
         st.success(f"Undone: {desc}")
         st.rerun()

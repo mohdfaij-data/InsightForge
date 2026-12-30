@@ -50,13 +50,13 @@ if not result.available:
     st.stop()
 
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=result.historical.index, y=result.historical.values, name="Historical", line=dict(color=ACCENT_COLOR)))
-fig.add_trace(go.Scatter(x=result.forecast.index, y=result.forecast.values, name="Forecast", line=dict(color="#D29922", dash="dash")))
+fig.add_trace(go.Scatter(x=result.historical.index, y=result.historical.values, name="Historical", line=dict(color=ACCENT_COLOR, width=2.6, shape="spline", smoothing=0.55)))
+fig.add_trace(go.Scatter(x=result.forecast.index, y=result.forecast.values, name="Forecast", line=dict(color="#D97706", width=2.6, dash="dash", shape="spline", smoothing=0.55)))
 if result.upper_bound is not None:
     fig.add_trace(go.Scatter(x=result.upper_bound.index, y=result.upper_bound.values, name="Upper bound", line=dict(width=0), showlegend=False))
     fig.add_trace(go.Scatter(
         x=result.lower_bound.index, y=result.lower_bound.values, name="Confidence interval",
-        fill="tonexty", fillcolor="rgba(210,153,34,0.15)", line=dict(width=0),
+        fill="tonexty", fillcolor="rgba(217,119,6,0.14)", line=dict(width=0),
     ))
 fig.update_layout(template=PLOTLY_TEMPLATE, title=f"{metric_col} Forecast ({model})")
 st.plotly_chart(fig, use_container_width=True)

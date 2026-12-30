@@ -1,0 +1,19 @@
+# Secrets — never commit real credentials
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local tooling installs (a full Git-for-Windows install was once
+# committed by accident — keep it out forever)
+Git/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

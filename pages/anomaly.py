@@ -48,10 +48,10 @@ if anomalies:
     # visualize
     fig = go.Figure()
     x_axis = df[date_col] if date_col else df.index
-    fig.add_trace(go.Scatter(x=x_axis, y=df[metric_col], mode="lines+markers", name=metric_col, line=dict(color=ACCENT_COLOR)))
+    fig.add_trace(go.Scatter(x=x_axis, y=df[metric_col], mode="lines+markers", name=metric_col, line=dict(color=ACCENT_COLOR, width=2.4, shape="spline", smoothing=0.4)))
     anomaly_x = [a.date if date_col else a.index for a in anomalies]
     anomaly_y = [a.actual_value for a in anomalies]
-    fig.add_trace(go.Scatter(x=anomaly_x, y=anomaly_y, mode="markers", name="Anomaly", marker=dict(color="#F85149", size=10, symbol="x")))
+    fig.add_trace(go.Scatter(x=anomaly_x, y=anomaly_y, mode="markers", name="Anomaly", marker=dict(color="#DC2626", size=11, symbol="x", line=dict(width=2, color="#DC2626"))))
     fig.update_layout(template=PLOTLY_TEMPLATE, title=f"{metric_col} with Detected Anomalies")
     st.plotly_chart(fig, use_container_width=True)
 

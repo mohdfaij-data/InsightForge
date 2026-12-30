@@ -1,7 +1,10 @@
-# 🔷 InsightForge
+# InsightForge
 
 **AI-Powered Business Intelligence & Analytics Platform**
 *Forge Data. Discover Insights.*
+
+**Live app:** https://insightforge-data.streamlit.app/  
+**Built by:** Mohd Faij
 
 InsightForge is an end-to-end BI platform: upload a dataset (or connect a database), and it automatically profiles data quality, lets you clean and transform it without code, recommends and validates charts, generates grounded AI insights and recommendations, forecasts trends, detects anomalies, and segments customers — all without leaving the app.
 
@@ -22,7 +25,7 @@ InsightForge is an end-to-end BI platform: upload a dataset (or connect a databa
 | **Forecasting** | Moving Average / Exponential Smoothing / Linear Trend, with backtested MAE/RMSE/MAPE and confidence intervals — refuses to forecast without a valid time dimension |
 | **Anomaly Detection** | IQR, Z-score, Rolling Statistics, Isolation Forest, with severity and explainable deviation |
 | **Customer Analytics** | RFM analysis and 6-segment classification (Champions, Loyal, At Risk, Lost, etc.) — activates only when customer fields are detected |
-| **Export** | Cleaned/filtered CSV, Excel, JSON, and a generated Markdown Business Analytics Report |
+| **Export** | Executive report as **PDF** (share/print) and interactive **HTML**, cleaned/filtered CSV, Excel, JSON, and a Markdown Business Analytics Report |
 
 ## Architecture
 
@@ -47,6 +50,12 @@ InsightForge/
 ├── sample_data/                # Demo dataset generators
 └── tests/                      # Pytest suite
 ```
+
+## Design
+
+Premium white interface: pearl background, white cards, ink-navy text, one
+indigo accent, hairline borders and soft shadows — consistent across the app,
+Plotly charts, the HTML report and the PDF report.
 
 ## Design Principles
 

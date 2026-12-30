@@ -53,9 +53,9 @@ def render_sidebar_status() -> None:
             f"""
             <div style="display:flex; align-items:center; gap:10px; padding: 6px 0 2px 0;">
                 <div style="width:34px; height:34px; border-radius:9px;
-                            background: linear-gradient(135deg, #5B7CFA 0%, #4A63D8 100%);
+                            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
                             display:flex; align-items:center; justify-content:center; flex-shrink:0;
-                            box-shadow: 0 3px 10px rgba(91,124,250,0.35);">
+                            box-shadow: 0 6px 16px rgba(79,70,229,0.32);">
                     {span("brand", 19, "#FFFFFF")}
                 </div>
                 <div>
@@ -83,7 +83,7 @@ def render_sidebar_status() -> None:
             st.markdown(
                 f"""
                 <div style="display:flex; align-items:center; gap:8px; padding:10px 12px;
-                            background: linear-gradient(155deg, var(--if-card) 0%, var(--if-bg-elevated) 100%);
+                            background: linear-gradient(155deg, #FFFFFF 0%, #F7F8FF 100%); box-shadow: var(--if-shadow-sm);
                             border: 1px solid var(--if-border); border-radius: 10px; margin-bottom:8px;">
                     {span("database", 16, "var(--if-accent)")}
                     <div style="overflow:hidden;">

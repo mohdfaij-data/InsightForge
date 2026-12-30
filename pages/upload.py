@@ -98,11 +98,16 @@ with tab_db:
             result = db_loader.run_readonly_query(conn_str, sql)
             if result.error:
                 st.error(result.error)
+                st.session_state.pop("_if_query_result", None)
             else:
-                st.dataframe(result.df.head(10), use_container_width=True)
-                if st.button("Use query result as active dataset", icon=md("check")):
-                    DatasetManager.load_dataframe(result.df, "Custom Query")
-                    st.switch_page("pages/dashboard.py")
+                st.session_state["_if_query_result"] = result.df
+        query_df = st.session_state.get("_if_query_result")
+        if query_df is not None:
+            st.dataframe(query_df.head(10), use_container_width=True)
+            if st.button("Use query result as active dataset", type="primary", icon=md("check")):
+                DatasetManager.load_dataframe(query_df, "Custom Query")
+                st.session_state.pop("_if_query_result", None)
+                st.switch_page("pages/dashboard.py")
 
 # ----------------------------------------------------------------- Sample Data
 with tab_sample:

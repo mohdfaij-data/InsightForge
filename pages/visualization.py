@@ -40,8 +40,8 @@ with tab_auto:
                 )
                 validation = validate_chart_config(rec["chart_type"], schema, rec.get("x"), rec.get("y"))
                 if validation.is_valid:
-                    fig = build_chart(df, rec["chart_type"], x=rec.get("x"), y=rec.get("y"), title=rec["title"])
-                    st.plotly_chart(fig, use_container_width=True)
+                    fig = build_chart(df, rec["chart_type"], x=rec.get("x"), y=rec.get("y"))
+                    st.plotly_chart(fig, use_container_width=True, key=f"auto_chart_{i}")
                 else:
                     st.warning(validation.message, icon=md("error"))
 
